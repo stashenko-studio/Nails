@@ -44,6 +44,7 @@ textarea{min-height:110px;resize:vertical}
 select{font:500 16px Manrope,sans-serif;color:#3A3340;border:2px solid #F1D3DF;border-radius:14px;padding:12px;background:#fff;width:100%}
 .save{display:block;width:100%;border:0;border-radius:999px;background:#3A3340;color:#fff;font:700 18px Manrope,sans-serif;min-height:56px;margin-top:14px}
 .save.alt{background:#B23F6E}
+body.vtab [data-save],body.vtab #bgbox{display:none}
 .save:disabled{opacity:.5}
 .hint{font-size:13px;color:#6B5F66;margin:0}
 #out{position:fixed;inset:0;background:rgba(58,51,64,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:9}
@@ -62,6 +63,12 @@ select{font:500 16px Manrope,sans-serif;color:#3A3340;border:2px solid #F1D3DF;b
 <button role="tab" data-t="price" aria-selected="false">Прайс</button>
 <button role="tab" data-t="promo" aria-selected="false">Акция</button>
 <button role="tab" data-t="friend" aria-selected="false">Подруга</button>
+<button role="tab" data-t="tip" aria-selected="false">Совет</button>
+<button role="tab" data-t="myth" aria-selected="false">Миф или правда</button>
+<button role="tab" data-t="choice" aria-selected="false">Выбор</button>
+<button role="tab" data-t="collage" aria-selected="false">Работы недели</button>
+<button role="tab" data-t="top3" aria-selected="false">Топ-3</button>
+<button role="tab" data-t="ny" aria-selected="false">Новый год</button>
 <button role="tab" data-t="course" aria-selected="false">Курс</button>
 <button role="tab" data-t="reels" aria-selected="false">Обложка рилс</button>
 <button role="tab" data-t="video" aria-selected="false">Видео</button>
@@ -135,6 +142,52 @@ select{font:500 16px Manrope,sans-serif;color:#3A3340;border:2px solid #F1D3DF;b
 <label>Скидка тебе<input type="text" data-k="f_b" value="−10%"></label>
 </section>
 
+<section class="panel" data-p="tip">
+<label>Номер совета<input type="text" data-k="t_num" value="7"></label>
+<label>Совет<textarea data-k="t_text">Мажьте кутикулу маслом каждый вечер — покрытие дольше выглядит свежим, а кожа не трескается зимой.</textarea></label>
+</section>
+
+<section class="panel" data-p="myth">
+<label>Утверждение<textarea data-k="m_text">Ногтям нужно «отдыхать» от покрытия</textarea></label>
+<label>Ответ<select data-k="m_ans"><option value="МИФ">Миф</option><option value="ПРАВДА">Правда</option></select></label>
+<label>Объяснение<textarea data-k="m_exp">Ногтю вредит не покрытие, а неправильное снятие. Если снимать аккуратно у мастера, можно носить покрытие постоянно.</textarea></label>
+</section>
+
+<section class="panel" data-p="choice">
+<div class="two">
+<label class="file">Фото 1<input type="file" accept="image/*" data-photo="ch1"></label>
+<label class="file">Фото 2<input type="file" accept="image/*" data-photo="ch2"></label>
+</div>
+<label>Вопрос<input type="text" data-k="ch_q" value="Какой дизайн выберете?"></label>
+<label>Подпись<input type="text" data-k="ch_sub" value="Пишите 1 или 2 в комментариях"></label>
+</section>
+
+<section class="panel" data-p="collage">
+<div class="two">
+<label class="file">Фото 1<input type="file" accept="image/*" data-photo="co1"></label>
+<label class="file">Фото 2<input type="file" accept="image/*" data-photo="co2"></label>
+<label class="file">Фото 3<input type="file" accept="image/*" data-photo="co3"></label>
+<label class="file">Фото 4<input type="file" accept="image/*" data-photo="co4"></label>
+</div>
+<label>Заголовок<input type="text" data-k="co_title" value="РАБОТЫ НЕДЕЛИ"></label>
+</section>
+
+<section class="panel" data-p="top3">
+<label>Заголовок<input type="text" data-k="tp_title" value="3 причины сделать укрепление"></label>
+<label>Пункты — каждый с новой строки<textarea data-k="tp_list">Покрытие держится до 4 недель без сколов
+Слабые и ломкие ногти становятся крепче
+Можно отрастить свою длину без наращивания</textarea></label>
+</section>
+
+<section class="panel" data-p="ny">
+<label>Подзаголовок<input type="text" data-k="ny_sub" value="успейте записаться до праздников"></label>
+<label>Свободные даты — каждая с новой строки, время после тире<textarea data-k="ny_list">25 декабря — 10:00, 15:00
+26 декабря — 12:00
+27 декабря — 11:00, 18:00
+28 декабря — 14:00
+29 декабря — 10:00</textarea></label>
+</section>
+
 <section class="panel" data-p="course">
 <label>Месяц набора<input type="text" data-k="c_month" value="январь"></label>
 <label>Сколько мест<input type="text" data-k="c_places" value="4"></label>
@@ -154,9 +207,15 @@ select{font:500 16px Manrope,sans-serif;color:#3A3340;border:2px solid #F1D3DF;b
 </section>
 
 <section class="panel" data-p="video">
-<label class="file">Выбрать видео<input type="file" accept="video/*" id="vfile"></label>
-<label>Заголовок сверху<input type="text" data-k="vd_title" value="Маникюр за 1,5 часа"></label>
-<p class="hint">Снизу будет тёмная кнопка с надписью из поля ниже. Видео обрабатывается столько же, сколько длится, до 60 секунд. Не сворачивайте страницу, пока идёт запись.</p>
+<label class="file">1. Выбрать видео<input type="file" accept="video/*" id="vfile"></label>
+<label>Макет<select data-k="vd_layout"><option value="reels">Видео сверху, текст снизу</option><option value="full">Видео на весь экран</option></select></label>
+<label>Заголовок<input type="text" data-k="vd_title" value="Маникюр за 1,5 часа"></label>
+<label>Подпись снизу<input type="text" data-k="vd_handle" value="@stashenko_nailstylist"></label>
+<label>Звук<select data-k="vd_sound"><option value="orig">Звук из этого видео</option><option value="music">Музыка из другого файла</option><option value="mix">Музыка + звук видео</option><option value="none">Без звука</option></select></label>
+<label class="file">2. Музыка: выбрать другое видео или аудио<input type="file" accept="audio/*,video/*" id="mfile"></label>
+<label>Музыка начинается с секунды<input type="text" inputmode="numeric" data-k="vd_mstart" value="0"></label>
+<p class="hint" id="mstatus">Музыка не выбрана.</p>
+<p class="hint">Видео обрабатывается столько же, сколько длится, до 60 секунд. Не сворачивайте страницу, пока идёт запись. Если звук не сохранится, музыку можно добавить уже в Инстаграме.</p>
 <button class="save alt" id="vmake" disabled>Сделать видео</button>
 <p class="hint" id="vstatus">Сначала выберите видео.</p>
 </section>
@@ -187,7 +246,7 @@ select{font:500 16px Manrope,sans-serif;color:#3A3340;border:2px solid #F1D3DF;b
 
 <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
 <label>Надпись на тёмной кнопке<input type="text" data-k="cta" value="Запись: +7 922 054-81-03"></label>
-<div><div style="font-size:14px;font-weight:700;margin-bottom:8px">Фон</div>
+<div id="bgbox"><div style="font-size:14px;font-weight:700;margin-bottom:8px">Фон</div>
 <div class="row" id="sws"></div></div>
 </div>
 <button class="save" data-save>Сохранить картинку</button>
@@ -273,9 +332,10 @@ function places(n){const d=parseInt(n,10);if(isNaN(d))return 'МЕСТ';const a=
 function drawReels(){photoBox('reels',0,0,W,1120,0,'добавьте фото или кадр');X.fillStyle=LINE;X.fillRect(0,1118,W,3);let y=1120+56;leaf(CX-36,y,72);y+=46+28;
 const tl=wrap(v('v_title').toUpperCase(),'700 76px Comfortaa',W-192,3,3);tl.forEach((l,i)=>text(l,CX,y+68+i*88,'700 76px Comfortaa',INK,'center',3));y+=tl.length*88+28;
 text(v('v_handle'),CX,y+34,'700 34px Manrope',BERRY,'center')}
-function drawVideo(){if(vid&&vid.videoWidth)cover(vid,0,0,W,H,0);else{X.fillStyle=SOFT;X.fillRect(0,0,W,H);text('выберите видео',CX,H/2,'500 36px Manrope',GREY,'center')}
-const t=v('vd_title').toUpperCase();if(t){const lines=wrap(t,'700 54px Comfortaa',W-2*PAD-80,2,2),h=72+lines.length*64;rr(PAD,200,W-2*PAD,h,40,'rgba(255,252,250,0.94)');lines.forEach((l,i)=>text(l,CX,200+36+52+i*64,'700 54px Comfortaa',INK,'center',2))}
-cta(1920-220-110)}
+function drawVideo(){const has=vid&&vid.videoWidth;if(v('vd_layout')==='full'){if(has)cover(vid,0,0,W,H,0);else{X.fillStyle=SOFT;X.fillRect(0,0,W,H);text('выберите видео',CX,H/2,'500 36px Manrope',GREY,'center')}
+const t=v('vd_title').toUpperCase();if(t){const lines=wrap(t,'700 54px Comfortaa',W-2*PAD-80,2,2),h=72+lines.length*64;rr(PAD,200,W-2*PAD,h,40,'rgba(255,252,250,0.94)');lines.forEach((l,i)=>text(l,CX,200+36+52+i*64,'700 54px Comfortaa',INK,'center',2))}cta(1920-220-110);return}
+if(has)cover(vid,0,0,W,1120,0);else{X.fillStyle=SOFT;X.fillRect(0,0,W,1120);text('выберите видео',CX,560,'500 34px Manrope',GREY,'center')}X.fillStyle=LINE;X.fillRect(0,1118,W,3);let y=1120+56;leaf(CX-36,y,72);y+=46+28;
+const tl=wrap(v('vd_title').toUpperCase(),'700 76px Comfortaa',W-192,3,3);tl.forEach((l,i)=>text(l,CX,y+68+i*88,'700 76px Comfortaa',INK,'center',3));y+=tl.length*88+28;text(v('vd_handle'),CX,y+34,'700 34px Manrope',BERRY,'center')}
 function drawHL(){const ic=HL[hlIcon]||HL[0];X.beginPath();X.arc(CX,960,360,0,Math.PI*2);X.fillStyle=bg===BGS[1]?'#FFFFFF':SOFT;X.fill();X.lineWidth=8;X.strokeStyle=PINK;X.stroke();
 const S=380/24;X.save();X.translate(CX-190,960-190);X.scale(S,S);(ic.p||[]).forEach(([d,c])=>{X.fillStyle=c;X.fill(P(d))});X.lineWidth=1.25;X.lineCap='round';X.lineJoin='round';X.strokeStyle=INK;ic.s.forEach(d=>X.stroke(P(d)));(ic.p||[]).forEach(([d])=>{X.lineWidth=0.9;X.stroke(P(d))});(ic.f||[]).forEach(([cx,cy,r,c])=>{X.beginPath();X.arc(cx,cy,r,0,Math.PI*2);X.fillStyle=c;X.fill();X.lineWidth=0.9;X.stroke()});X.restore()}
 function drawCert(){rr(30,30,1740,940,36,null,PINK,4,[16,12]);rr(60,60,560,880,28,SOFT);drawLogo(110,130,460);text('Наталья Сташенко',340,700,'700 34px Comfortaa',INK,'center');text('маникюр · педикюр · обучение',340,746,'500 24px Manrope',GREY,'center');leaf(305,790,70);
@@ -287,37 +347,68 @@ text(v('k_phone')+'  ·  '+v('k_addr'),x,890,'500 26px Manrope',GREY)}
 function drawCard(){const back=v('k_side')==='back';if(!back){drawLogo(70,139,360);const x=470;text(v('k_n1'),x,262,'700 64px Comfortaa',INK,'left',4);text(v('k_n2'),x,342,'700 64px Comfortaa',INK,'left',4);text(v('k_sub'),x,402,'500 28px Manrope',GREY);leaf(x,430,64)}
 else{X.fillStyle=bg===BGS[1]?'#FFFFFF':SOFT;X.fillRect(0,0,W,H);drawLogo(880,70,170);const x=90;text('ЗАПИСЬ',x,150,'700 26px Manrope',BERRY,'left',6);const pf=fit(v('k_phone'),'700 {}px Comfortaa',62,36,720,0);text(v('k_phone'),x,150+pf+20,'700 '+pf+'px Comfortaa',INK);
 text(v('k_addr'),x,330,'500 32px Manrope',INK);text(v('k_insta'),x,400,'700 32px Manrope',BERRY);text(v('k_tg'),x,450,'500 30px Manrope',GREY);leaf(x,500,56)}}
-const DRAW={windows:drawWindows,work:drawWork,ba:drawBA,review:drawReview,price:drawPrice,promo:drawPromo,friend:drawFriend,course:drawCourse,reels:drawReels,video:drawVideo,hl:drawHL,cert:drawCert,card:drawCard};
+function drawTip(){let y=titleLeaves('СОВЕТ',230)+20;text('от мастера',CX,y+34,'500 34px Manrope',GREY,'center');y+=80;
+const n=v('t_num');rr(PAD,y,W-2*PAD,1060,40,SOFT);if(n){text('№ '+n,PAD+56,y+130,'700 110px Comfortaa',BERRY)}
+const tl=wrap(v('t_text'),'700 54px Manrope',W-2*PAD-112,0,9),lh=74,ty=y+200+Math.max(0,(800-tl.length*lh)/2);tl.forEach((l,i)=>text(l,PAD+56,ty+54+i*lh,'700 54px Manrope',INK));
+leaf(W-PAD-56-90,y+1060-90,90);y+=1060+50;cta(y)}
+function drawMyth(){let y=220;['МИФ ИЛИ','ПРАВДА?'].forEach((l,i)=>text(l,CX,y+76+i*92,'700 84px Comfortaa',INK,'center',4));y+=184+50;
+const sl=wrap('«'+v('m_text').replace(/^[«"]|[»"]$/g,'')+'»','700 50px Manrope',W-2*PAD-96,0,4),bh=96+sl.length*66;rr(PAD,y,W-2*PAD,bh,36,SOFT);sl.forEach((l,i)=>text(l,CX,y+48+50+i*66,'700 50px Manrope',INK,'center'));y+=bh+50;
+const a=v('m_ans')||'МИФ',aw=measure(a,'700 56px Comfortaa',6)+120;rr(CX-aw/2,y,aw,110,55,a==='МИФ'?INK:BERRY);text(a,CX,y+75,'700 56px Comfortaa','#FFFFFF','center',6);y+=110+50;
+const el=wrap(v('m_exp'),'400 38px Manrope',W-2*PAD,0,7);el.forEach((l,i)=>text(l,CX,y+40+i*54,'400 38px Manrope',INK,'center'));y+=el.length*54+50;cta(Math.max(y,1480))}
+function drawChoice(){let y=220;const q=wrap(v('ch_q').toUpperCase(),'700 64px Comfortaa',W-2*PAD,3,2);q.forEach((l,i)=>text(l,CX,y+60+i*76,'700 64px Comfortaa',INK,'center',3));y+=q.length*76+20;
+text(v('ch_sub'),CX,y+36,'500 34px Manrope',GREY,'center');y+=70;const w=(W-2*PAD-24)/2,h=980;
+[['ch1','1',PAD],['ch2','2',PAD+w+24]].forEach(([k,n,x])=>{photoBox(k,x,y,w,h,28,'фото '+n);X.beginPath();X.arc(x+w/2,y+h-90,62,0,Math.PI*2);X.fillStyle='#FFFCFA';X.fill();X.lineWidth=5;X.strokeStyle=PINK;X.stroke();text(n,x+w/2,y+h-90+30,'700 80px Comfortaa',BERRY,'center')});y+=h+40;cta(y)}
+function drawCollage(){let y=titleLeaves((v('co_title')||'РАБОТЫ НЕДЕЛИ').toUpperCase().slice(0,22),220)+40;const g=20,w=(W-2*PAD-g)/2,h=600;
+['co1','co2','co3','co4'].forEach((k,i)=>photoBox(k,PAD+(i%2)*(w+g),y+Math.floor(i/2)*(h+g),w,h,24,'фото '+(i+1)));y+=2*h+g+50;cta(y)}
+function drawTop3(){let y=220;const tl=wrap(v('tp_title').toUpperCase(),'700 64px Comfortaa',W-2*PAD,3,3);tl.forEach((l,i)=>text(l,PAD,y+60+i*76,'700 64px Comfortaa',INK,'left',3));y+=tl.length*76+30;leaf(PAD,y,64);y+=80;
+const items=v('tp_list').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,5);items.forEach((s,i)=>{const l=wrap(s,'500 42px Manrope',W-2*PAD-150,0,3);const bh=Math.max(150,l.length*58+70);rr(PAD,y,W-2*PAD,bh,30,i%2?'#FFFFFF':SOFT,i%2?LINE:null,2);text(String(i+1),PAD+44,y+bh/2+36,'700 100px Comfortaa',BERRY);l.forEach((t,j)=>text(t,PAD+150,y+bh/2-((l.length-1)*58)/2+15+j*58,'500 42px Manrope',INK));y+=bh+24});
+y+=26;cta(Math.max(y,1480))}
+function flake(x,y,r,c){X.save();X.translate(x,y);X.strokeStyle=c;X.lineWidth=Math.max(2,r/9);X.lineCap='round';for(let i=0;i<6;i++){X.rotate(Math.PI/3);X.beginPath();X.moveTo(0,0);X.lineTo(0,-r);X.moveTo(0,-r*0.55);X.lineTo(-r*0.25,-r*0.78);X.moveTo(0,-r*0.55);X.lineTo(r*0.25,-r*0.78);X.stroke()}X.restore()}
+function drawNY(){[[70,200,40,PINK],[1005,250,50,LINE],[55,640,28,LINE],[1025,700,34,PINK],[50,1100,30,PINK],[1030,1300,40,LINE],[60,1420,34,LINE],[540,140,24,PINK],[1010,1760,30,PINK],[80,1790,40,LINE]].forEach(a=>flake(...a));
+let y=230;drawLogo(CX-90,y,180);y+=180+30;text('ЗАПИСЬ НА',CX,y+40,'700 38px Manrope',BERRY,'center',8);y+=60;text('НОВЫЙ ГОД',CX,y+100,'700 112px Comfortaa',INK,'center',4);y+=130;
+text(v('ny_sub'),CX,y+40,'500 38px Manrope',GREY,'center');y+=90;const items=v('ny_list').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8).map(splitPrice);
+const bottom=1700-110-40;y=rowsList(items,y,Math.min(bottom,y+items.length*96));cta(Math.max(y+40,1480))}
+const DRAW={windows:drawWindows,work:drawWork,ba:drawBA,review:drawReview,price:drawPrice,promo:drawPromo,friend:drawFriend,course:drawCourse,reels:drawReels,video:drawVideo,hl:drawHL,cert:drawCert,card:drawCard,tip:drawTip,myth:drawMyth,choice:drawChoice,collage:drawCollage,top3:drawTop3,ny:drawNY};
 function draw(){X.clearRect(0,0,W,H);X.fillStyle=bg;X.fillRect(0,0,W,H);DRAW[tab]()}
 function swatches(){const box=document.getElementById('sws');box.innerHTML='';BGS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label','Фон '+c);b.setAttribute('aria-pressed',String(c===bg));b.onclick=()=>{bg=c;store();swatches();draw()};box.appendChild(b)})}
 function hlButtons(){const box=document.getElementById('hlicons');box.innerHTML='';HL.forEach((h,i)=>{const b=document.createElement('button');b.textContent=h.n;b.setAttribute('aria-pressed',String(i===hlIcon));b.onclick=()=>{hlIcon=i;store();hlButtons();draw()};box.appendChild(b)})}
 function sizeFor(t){const s=SIZES[t]||[1080,1920];W=s[0];H=s[1];if(C.width!==W)C.width=W;if(C.height!==H)C.height=H;C.classList.toggle('wide',!!SIZES[t])}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sizeFor(tab);document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===tab));draw()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sizeFor(tab);document.body.classList.toggle('vtab',tab==='video');document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===tab));draw()});
 document.querySelectorAll('[data-k]').forEach(e=>{e.addEventListener('input',()=>{store();if(!recording)draw()});e.addEventListener('change',()=>{store();if(!recording)draw()})});
 document.querySelectorAll('[data-photo]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{photos[inp.dataset.photo]=img;draw()};img.src=URL.createObjectURL(f)}));
 const out=document.getElementById('out'),outimg=document.getElementById('outimg'),outvid=document.getElementById('outvid'),outp=document.getElementById('outp'),outdl=document.getElementById('outdl');
 function showImage(blob){outvid.style.display='none';outdl.style.display='none';outimg.style.display='block';outimg.src=URL.createObjectURL(blob);outp.textContent='Нажмите на картинку и удерживайте, затем «Сохранить в Фото»';out.style.display='flex'}
 async function shareFile(file){try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false}
-const NAMES={windows:'okna',work:'rabota',ba:'do-posle',review:'otzyv',price:'prais',promo:'akciya',friend:'podruga',course:'kurs',reels:'reels',video:'kadr',hl:'oblozhka',cert:'sertifikat',card:'vizitka'};
+const NAMES={windows:'okna',work:'rabota',ba:'do-posle',review:'otzyv',price:'prais',promo:'akciya',friend:'podruga',course:'kurs',reels:'reels',video:'kadr',hl:'oblozhka',cert:'sertifikat',card:'vizitka',tip:'sovet',myth:'mif',choice:'vybor',collage:'raboty',top3:'top3',ny:'novyi-god'};
 const doSave=()=>{draw();C.toBlob(async blob=>{const file=new File([blob],NAMES[tab]+(tab==='card'?'-'+v('k_side'):'')+'.png',{type:'image/png'});if(!(await shareFile(file)))showImage(blob)},'image/png')};
 document.querySelectorAll('[data-save]').forEach(b=>b.onclick=doSave);
 document.getElementById('close').onclick=()=>{out.style.display='none';outvid.pause()};
 // video
-let vid=null,recording=false;const vmake=document.getElementById('vmake'),vstatus=document.getElementById('vstatus');
-document.getElementById('vfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;vid=document.createElement('video');vid.playsInline=true;vid.setAttribute('playsinline','');vid.muted=true;vid.preload='auto';vid.src=URL.createObjectURL(f);vstatus.textContent='Загружаю видео…';
+let vid=null,mus=null,recording=false;const vmake=document.getElementById('vmake'),vstatus=document.getElementById('vstatus'),mstatus=document.getElementById('mstatus');
+function mediaEl(file,isVideo){const el=document.createElement(isVideo?'video':'audio');el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.src=URL.createObjectURL(file);return el}
+document.getElementById('vfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;vid=mediaEl(f,true);vid.muted=true;vstatus.textContent='Загружаю видео…';
 vid.addEventListener('loadedmetadata',()=>{vid.currentTime=Math.min(0.1,vid.duration/2)},{once:true});
 vid.addEventListener('seeked',()=>{draw();vmake.disabled=false;vstatus.textContent='Длительность: '+Math.round(vid.duration)+' с. Нажмите «Сделать видео».'},{once:true});vid.load()});
+document.getElementById('mfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;mus=mediaEl(f,(f.type||'').startsWith('video'));mus.muted=false;mstatus.textContent='Загружаю музыку…';
+mus.addEventListener('loadedmetadata',()=>{mstatus.textContent='Музыка: '+f.name+' ('+Math.round(mus.duration)+' с)';const s=document.querySelector('[data-k="vd_sound"]');if(s.value==='orig'||s.value==='none'){s.value='music';store()}},{once:true});mus.load()});
 function pickMime(){const list=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];if(!window.MediaRecorder)return null;for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ''}
+let ac=null;const srcMap=new WeakMap();
+function nodeFor(el){if(!srcMap.has(el))srcMap.set(el,ac.createMediaElementSource(el));return srcMap.get(el)}
 vmake.onclick=async()=>{if(!vid||recording)return;const mime=pickMime();if(mime===null||!C.captureStream){vstatus.textContent='Этот браузер не умеет записывать видео. Обновите iOS или откройте в Safari.';return}
-recording=true;vmake.disabled=true;const stream=C.captureStream(30);let ac=null;
-try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(vid),dest=ac.createMediaStreamDestination();src.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));vid.muted=false}catch(e){vid.muted=true}
+recording=true;vmake.disabled=true;const stream=C.captureStream(30);const mode=v('vd_sound');const useOrig=mode==='orig'||mode==='mix',useMus=(mode==='music'||mode==='mix')&&mus;let dest=null;
+if(useOrig||useMus){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();dest=ac.createMediaStreamDestination();
+if(useOrig){vid.muted=false;nodeFor(vid).connect(dest)}else vid.muted=true;
+if(useMus){const g=ac.createGain();g.gain.value=mode==='mix'?0.7:1;nodeFor(mus).connect(g);g.connect(dest);mus.currentTime=Math.max(0,parseFloat(v('vd_mstart').replace(',','.'))||0)}
+dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){vid.muted=true}}else vid.muted=true;
 const chunks=[];let rec;try{rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}):new MediaRecorder(stream)}catch(e){rec=new MediaRecorder(stream)}
 rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-rec.onstop=async()=>{recording=false;vmake.disabled=false;try{ac&&ac.close()}catch(e){}const type=(rec.mimeType||mime||'video/mp4').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('webm')?'webm':'mp4';const file=new File([blob],'video.'+ext,{type});vstatus.textContent='Готово!';
+const finish=()=>{try{vid.pause()}catch(e){}try{mus&&mus.pause()}catch(e){}try{for(const el of [vid,mus])if(el&&srcMap.has(el))srcMap.get(el).disconnect()}catch(e){}};
+rec.onstop=async()=>{recording=false;vmake.disabled=false;finish();const type=(rec.mimeType||mime||'video/mp4').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('webm')?'webm':'mp4';const file=new File([blob],'video.'+ext,{type});vstatus.textContent='Готово!';
 if(!(await shareFile(file))){outimg.style.display='none';outvid.style.display='block';outvid.src=URL.createObjectURL(blob);outdl.href=outvid.src;outdl.download='video.'+ext;outdl.style.display='inline-flex';outp.textContent='Нажмите «Скачать видео», затем сохраните его в Фото';out.style.display='flex'}};
-const maxT=Math.min(vid.duration||60,60);let raf;const loop=()=>{draw();const left=Math.max(0,Math.ceil(maxT-vid.currentTime));vstatus.textContent='Записываю… осталось '+left+' с';if(vid.currentTime>=maxT||vid.ended){vid.pause();if(rec.state!=='inactive')rec.stop();return}raf=requestAnimationFrame(loop)};
-vid.currentTime=0;rec.start(500);try{if(ac&&ac.state==='suspended')await ac.resume();await vid.play()}catch(e){vid.muted=true;try{await vid.play()}catch(e2){recording=false;vmake.disabled=false;vstatus.textContent='Не получилось запустить видео. Попробуйте ещё раз.';rec.stop();return}}
-vid.onended=()=>{if(rec.state!=='inactive')rec.stop()};loop()};
+const maxT=Math.min(vid.duration||60,60);const stop=()=>{if(rec.state!=='inactive')rec.stop()};
+const loop=()=>{draw();const left=Math.max(0,Math.ceil(maxT-vid.currentTime));vstatus.textContent='Записываю… осталось '+left+' с';if(vid.currentTime>=maxT||vid.ended){stop();return}requestAnimationFrame(loop)};
+vid.currentTime=0;rec.start(500);try{await vid.play();if(useMus)await mus.play()}catch(e){vid.muted=true;try{await vid.play()}catch(e2){recording=false;vmake.disabled=false;vstatus.textContent='Не получилось запустить видео. Попробуйте ещё раз.';stop();return}}
+vid.onended=stop;loop()};
 load();swatches();hlButtons();logo.onload=draw;draw();
 if(document.fonts&&document.fonts.load){Promise.all(['700 76px Comfortaa','400 36px Manrope','500 36px Manrope','700 36px Manrope'].map(f=>document.fonts.load(f))).then(draw,draw);document.fonts.ready.then(draw)}
 </script>
