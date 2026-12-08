@@ -60,9 +60,8 @@ footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
 </div>
 
 <div class="btns">
-<a class="btn dark" href="https://dikidi.ru/1617039"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v5"/><path d="M16 3v5"/><path d="M9 15l2 2 4-4"/></svg>Записаться онлайн</a>
+<a class="btn dark" href="https://max.ru/u/f9LHodD0cOLWBdxrsRAJlKVdCFwKdN2k8SpdyjAIQndYWBOxYO2bPIQE570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Записаться в MAX</a>
 <a class="btn" href="tel:+79220548103"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
-<a class="btn" href="https://max.ru/u/f9LHodD0cOLWBdxrsRAJlKVdCFwKdN2k8SpdyjAIQndYWBOxYO2bPIQE570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Написать в MAX</a>
 <a class="btn" href="https://t.me/natalya_stashenko"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3L2 11l7 3 3 7z"/><path d="M9 14L22 3"/></svg>Написать в Телеграм</a>
 <a class="btn" href="https://yandex.ru/maps/org/shkola_studiya_sovremennogo_manikyura_natalyi_stashenko/68390800483/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Как добраться</a>
 </div>
@@ -159,7 +158,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.data
 setMode('visit');
 document.getElementById('addvisit').onclick=()=>{const [y,m,dd]=vd.value.split('-').map(Number);const [hh,mm]=(vt.value||'12:00').split(':').map(Number);if(!y)return;const d=new Date(y,m-1,dd,hh,mm);
 if(mode==='visit')openIcs(ics(d,120,'Маникюр у Натальи','Телефон: +7 922 054-81-03','-P1D'));
-else openIcs(ics(d,15,'Записаться на маникюр к Наталье','Онлайн-запись: https://dikidi.ru/1617039','PT0M'))};
+else openIcs(ics(d,15,'Записаться на маникюр к Наталье','Записаться: напишите Наталье в MAX или позвоните +7 922 054-81-03','PT0M'))};
 function safariUrl(){const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('m',mode);u.searchParams.set('d',vd.value);u.searchParams.set('t',vt.value||'12:00');return 'x-safari-'+u.href}
 document.querySelectorAll('.tosafari').forEach(l=>l.onclick=e=>{e.preventDefault();location.href=safariUrl()});
 (()=>{const p=new URLSearchParams(location.search);if(p.get('d')){setMode(p.get('m')==='later'?'later':'visit',true);vd.value=p.get('d');if(p.get('t'))vt.value=p.get('t');document.getElementById('inapp').style.display='none';setTimeout(()=>document.getElementById('addvisit').scrollIntoView({block:'center'}),300)}})();
