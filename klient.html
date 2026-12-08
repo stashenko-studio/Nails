@@ -68,7 +68,7 @@ footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
 
 <h2 id="h-rem"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 18 C10 10 20 6 32 4" stroke="#3A3340" stroke-width="2" fill="none"/><path d="M12 12 C10 4 18 1 22 6 C18 10 15 12 12 12Z" fill="#7BCB72" stroke="#3A3340" stroke-width="1.6"/><circle cx="26" cy="15" r="3" fill="#E98AB2" stroke="#3A3340" stroke-width="1.4"/></svg>НАПОМИНАНИЯ</h2>
 <div class="card">
-<div class="warn" id="inapp">Календарь работает только в Safari. Нажмите «…» или значок «Поделиться» вверху и выберите «Открыть в Safari» (или скопируйте ссылку и вставьте в Safari).</div>
+<div class="warn" id="inapp">Календарь работает только в Safari. Нажмите кнопку ниже — страница откроется в Safari с вашей датой, там нажмите «Добавить в календарь» ещё раз.</div>
 <p style="margin:0 0 12px">Покрытие лучше обновлять раз в 3–4 недели. Нажмите — и телефон сам напомнит записаться.</p>
 <button class="btn dark" id="remind">Напомнить через 3 недели</button>
 <div style="height:16px"></div>
@@ -79,6 +79,7 @@ footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
 </div>
 <div style="height:10px"></div>
 <button class="btn" id="addvisit">Добавить в календарь</button>
+<a class="btn" id="tosafari" href="#" style="display:none;margin-top:10px">Открыть в Safari</a>
 <p class="hint">Календарь напомнит за день до визита. Ничего никуда не отправляется — запись хранится только у вас в телефоне.</p>
 </div>
 
@@ -114,10 +115,12 @@ footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
 
 <h2><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 18 C10 10 20 6 32 4" stroke="#3A3340" stroke-width="2" fill="none"/><path d="M12 12 C10 4 18 1 22 6 C18 10 15 12 12 12Z" fill="#7BCB72" stroke="#3A3340" stroke-width="1.6"/><circle cx="26" cy="15" r="3" fill="#E98AB2" stroke="#3A3340" stroke-width="1.4"/></svg>ПРИВЕДИ ПОДРУГУ</h2>
 <ul class="list">
-<li><span class="num">1</span><span>Подруга записывается и говорит, что от вас</span></li>
-<li><span class="num">2</span><span>Подруга получает <b>−10%</b> на первый визит</span></li>
-<li><span class="num">3</span><span>Вы получаете <b>−10%</b> на следующую запись</span></li>
+<li><span class="num">1</span><span>Впишите своё имя и отправьте подруге сообщение</span></li>
+<li><span class="num">2</span><span>Подруга записывается и говорит, что от вас, — получает <b>−10%</b> на первый визит</span></li>
+<li><span class="num">3</span><span>Вы получаете <b>−10%</b> на следующий визит за каждую подругу</span></li>
 </ul>
+<label style="display:block;margin-top:14px;font-weight:700">Ваше имя<input id="fname" placeholder="например, Аня" autocomplete="given-name" style="margin-top:6px"></label>
+<p class="small" style="margin:10px 0 0;color:#6B5F66;font-size:14px">Условия: скидка подруге — только если она впервые у Натальи (проверяется по номеру телефона). Одна скидка на один визит, скидки не суммируются: привели 3 подруг — получаете −10% на 3 следующих визита. Действует до 31 мая 2027 г. Организатор — Наталья Сташенко, Тюмень, ул. Дружбы, 73 к. 4. Имя никуда не отправляется — оно только подставляется в текст сообщения.</p>
 <div class="btns"><button class="btn pink" id="sharefriend">Отправить подруге</button></div>
 
 <h2><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 18 C10 10 20 6 32 4" stroke="#3A3340" stroke-width="2" fill="none"/><path d="M12 12 C10 4 18 1 22 6 C18 10 15 12 12 12Z" fill="#7BCB72" stroke="#3A3340" stroke-width="1.6"/><circle cx="26" cy="15" r="3" fill="#E98AB2" stroke="#3A3340" stroke-width="1.4"/></svg>ОТЗЫВ</h2>
@@ -146,7 +149,12 @@ if(INAPP){const w=document.getElementById('inapp');w.style.display='block';w.scr
 document.getElementById('remind').onclick=()=>{const d=new Date();d.setDate(d.getDate()+21);d.setHours(11,0,0,0);openIcs(ics(d,15,'Записаться на маникюр к Наталье','Онлайн-запись: https://dikidi.ru/1617039','PT0M'))};
 const vd=document.getElementById('vdate');const t=new Date();t.setDate(t.getDate()+1);vd.value=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
 document.getElementById('addvisit').onclick=()=>{const [y,m,dd]=vd.value.split('-').map(Number);const [hh,mm]=(document.getElementById('vtime').value||'12:00').split(':').map(Number);if(!y)return;const d=new Date(y,m-1,dd,hh,mm);openIcs(ics(d,120,'Маникюр у Натальи','Телефон: +7 922 054-81-03','-P1D'))};
-document.getElementById('sharefriend').onclick=async()=>{const data={title:'Маникюр у Натальи',text:'Записывайся к моему мастеру Наталье — скажи, что от меня, и получишь −10% на первый визит 💅',url:location.href};try{if(navigator.share){await navigator.share(data);return}}catch(e){return}try{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Ссылка скопирована')}catch(e){}};
+
+function safariUrl(){const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('d',vd.value);u.searchParams.set('t',document.getElementById('vtime').value||'12:00');return 'x-safari-'+u.href+'#cal'}
+const ts=document.getElementById('tosafari');
+if(IOS){ts.style.display='flex';ts.onclick=e=>{e.preventDefault();location.href=safariUrl()}}
+(()=>{const p=new URLSearchParams(location.search);if(p.get('d')){vd.value=p.get('d');if(p.get('t'))document.getElementById('vtime').value=p.get('t');ts.style.display='none';document.getElementById('inapp').style.display='none';setTimeout(()=>document.getElementById('addvisit').scrollIntoView({block:'center'}),300)}})();
+document.getElementById('sharefriend').onclick=async()=>{const nm=(document.getElementById('fname').value||'').trim();const data={title:'Маникюр у Натальи',text:'Записывайся к моему мастеру Наталье'+(nm?' — скажи, что тебя пригласила '+nm:' — скажи, что от меня')+', и получишь −10% на первый визит 💅 (только для новых клиенток)',url:location.href.split('?')[0].split('#')[0]};try{if(navigator.share){await navigator.share(data);return}}catch(e){return}try{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Ссылка скопирована')}catch(e){}};
 </script>
 </body>
 </html>
