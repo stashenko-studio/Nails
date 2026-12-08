@@ -80,6 +80,7 @@ footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
 <div style="height:10px"></div>
 <button class="btn" id="addvisit">Добавить в календарь</button>
 <a class="btn" id="tosafari" href="#" style="display:none;margin-top:10px">Открыть в Safari</a>
+<p id="icsfb" style="display:none;margin:10px 0 0;font-size:14px;color:#6B5F66">Не открылось окно календаря? <a href="#" id="icsdl" style="color:#B23A6B;font-weight:700">Скачать событие</a> — затем нажмите на файл в «Загрузках» и выберите «Добавить в календарь».</p>
 <p class="hint">Календарь напомнит за день до визита. Ничего никуда не отправляется — запись хранится только у вас в телефоне.</p>
 </div>
 
@@ -142,10 +143,12 @@ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stashenko//RU','BEGIN:VEVENT'
 const UA=navigator.userAgent||'',IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const INAPP=IOS&&(!/Safari\//.test(UA)||/MAX|Telegram|Instagram|FBAN|FBAV|VKClient|YaBrowser|CriOS|FxiOS/i.test(UA)&&!/Version\/[\d.]+.*Safari/.test(UA));
 if(INAPP)document.getElementById('inapp').style.display='block';
-function openIcs(text){const blob=new Blob([text],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');
-if(IOS){a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(text)}else{a.href=URL.createObjectURL(blob);a.download='zapis-natalya.ics'}
-a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
+let lastIcs='';
+function openIcs(text){lastIcs=text;const blob=new Blob([text],{type:'text/calendar'});const url=URL.createObjectURL(blob);
+if(IOS){location.href=url}else{const a=document.createElement('a');a.href=url;a.download='zapis-natalya.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
+const f=document.getElementById('icsfb');if(f)f.style.display='block';
 if(INAPP){const w=document.getElementById('inapp');w.style.display='block';w.scrollIntoView({behavior:'smooth',block:'center'})}}
+function dlIcs(e){e.preventDefault();if(!lastIcs)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastIcs],{type:'text/calendar'}));a.download='zapis-natalya.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
 document.getElementById('remind').onclick=()=>{const d=new Date();d.setDate(d.getDate()+21);d.setHours(11,0,0,0);openIcs(ics(d,15,'Записаться на маникюр к Наталье','Онлайн-запись: https://dikidi.ru/1617039','PT0M'))};
 const vd=document.getElementById('vdate');const t=new Date();t.setDate(t.getDate()+1);vd.value=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
 document.getElementById('addvisit').onclick=()=>{const [y,m,dd]=vd.value.split('-').map(Number);const [hh,mm]=(document.getElementById('vtime').value||'12:00').split(':').map(Number);if(!y)return;const d=new Date(y,m-1,dd,hh,mm);openIcs(ics(d,120,'Маникюр у Натальи','Телефон: +7 922 054-81-03','-P1D'))};
@@ -154,6 +157,7 @@ function safariUrl(){const u=new URL(location.href.split('#')[0]);u.search='';u.
 const ts=document.getElementById('tosafari');
 if(IOS){ts.style.display='flex';ts.onclick=e=>{e.preventDefault();location.href=safariUrl()}}
 (()=>{const p=new URLSearchParams(location.search);if(p.get('d')){vd.value=p.get('d');if(p.get('t'))document.getElementById('vtime').value=p.get('t');ts.style.display='none';document.getElementById('inapp').style.display='none';setTimeout(()=>document.getElementById('addvisit').scrollIntoView({block:'center'}),300)}})();
+document.getElementById('icsdl').onclick=dlIcs;
 document.getElementById('sharefriend').onclick=async()=>{const nm=(document.getElementById('fname').value||'').trim();const data={title:'Маникюр у Натальи',text:'Записывайся к моему мастеру Наталье'+(nm?' — скажи, что тебя пригласила '+nm:' — скажи, что от меня')+', и получишь −10% на первый визит 💅 (только для новых клиенток)',url:location.href.split('?')[0].split('#')[0]};try{if(navigator.share){await navigator.share(data);return}}catch(e){return}try{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Ссылка скопирована')}catch(e){}};
 </script>
 </body>
