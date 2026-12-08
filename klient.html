@@ -48,6 +48,7 @@ summary::after{content:"+";font:700 22px Manrope,sans-serif;color:#B23F6E}
 details[open] summary::after{content:"−"}
 details p{margin:0 0 12px;color:#4A4048}
 footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:2px solid #F1D3DF;border-radius:999px;padding:4px}.seg button{border:0;border-radius:999px;background:transparent;font:700 14px Manrope,sans-serif;color:#3A3340;min-height:44px;padding:0 6px}.seg button.on{background:#3A3340;color:#fff}
 </style>
 </head>
 <body>
@@ -68,20 +69,21 @@ footer{text-align:center;color:#6B5F66;font-size:13px;margin-top:36px}
 
 <h2 id="h-rem"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 18 C10 10 20 6 32 4" stroke="#3A3340" stroke-width="2" fill="none"/><path d="M12 12 C10 4 18 1 22 6 C18 10 15 12 12 12Z" fill="#7BCB72" stroke="#3A3340" stroke-width="1.6"/><circle cx="26" cy="15" r="3" fill="#E98AB2" stroke="#3A3340" stroke-width="1.4"/></svg>НАПОМИНАНИЯ</h2>
 <div class="card">
-<div class="warn" id="inapp">Календарь работает только в Safari. Нажмите кнопку ниже — страница откроется в Safari с вашей датой, там нажмите «Добавить в календарь» ещё раз.</div>
-<p style="margin:0 0 12px">Покрытие лучше обновлять раз в 3–4 недели. Нажмите — и телефон сам напомнит записаться.</p>
-<button class="btn dark" id="remind">Напомнить через 3 недели</button>
-<div style="height:16px"></div>
-<p style="margin:0 0 10px;font-weight:700">Уже записались? Добавьте запись в календарь:</p>
+<div class="warn" id="inapp">Похоже, страница открыта внутри приложения — там календарь может не сработать. Откройте её в Safari: <a href="#" class="tosafari" style="color:#B23A6B;font-weight:700">открыть в Safari</a>.</div>
+<p style="margin:0 0 12px">Покрытие лучше обновлять раз в 3–4 недели. Добавьте в календарь — и телефон сам напомнит.</p>
+<div class="seg" role="radiogroup">
+<button type="button" class="on" data-m="visit" role="radio" aria-checked="true">Я уже записалась</button>
+<button type="button" data-m="later" role="radio" aria-checked="false">Напомнить записаться</button>
+</div>
+<p id="modehint" style="margin:12px 0 10px;font-size:15px">Укажите дату и время визита — календарь напомнит за день.</p>
 <div class="two">
 <label>Дата<input type="date" id="vdate"></label>
 <label>Время<input type="time" id="vtime" value="12:00"></label>
 </div>
-<div style="height:10px"></div>
-<button class="btn" id="addvisit">Добавить в календарь</button>
-<a class="btn" id="tosafari" href="#" style="display:none;margin-top:10px">Открыть в Safari</a>
-<p id="icsfb" style="display:none;margin:10px 0 0;font-size:14px;color:#6B5F66">Не открылось окно календаря? <a href="#" id="icsdl" style="color:#B23A6B;font-weight:700">Скачать событие</a> — затем нажмите на файл в «Загрузках» и выберите «Добавить в календарь».</p>
-<p class="hint">Календарь напомнит за день до визита. Ничего никуда не отправляется — запись хранится только у вас в телефоне.</p>
+<div style="height:12px"></div>
+<button class="btn dark" id="addvisit">Добавить в календарь</button>
+<p id="icsfb" style="display:none;margin:10px 0 0;font-size:14px;color:#6B5F66;text-align:center">Окно календаря не появилось? <a href="#" class="tosafari" style="color:#B23A6B;font-weight:700">Открыть в Safari</a></p>
+<p class="hint">Ничего никуда не отправляется — запись хранится только у вас в телефоне.</p>
 </div>
 
 <h2><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 18 C10 10 20 6 32 4" stroke="#3A3340" stroke-width="2" fill="none"/><path d="M12 12 C10 4 18 1 22 6 C18 10 15 12 12 12Z" fill="#7BCB72" stroke="#3A3340" stroke-width="1.6"/><circle cx="26" cy="15" r="3" fill="#E98AB2" stroke="#3A3340" stroke-width="1.4"/></svg>ПОДПИСАТЬСЯ</h2>
@@ -143,21 +145,24 @@ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stashenko//RU','BEGIN:VEVENT'
 const UA=navigator.userAgent||'',IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const INAPP=IOS&&(!/Safari\//.test(UA)||/MAX|Telegram|Instagram|FBAN|FBAV|VKClient|YaBrowser|CriOS|FxiOS/i.test(UA)&&!/Version\/[\d.]+.*Safari/.test(UA));
 if(INAPP)document.getElementById('inapp').style.display='block';
-let lastIcs='';
-function openIcs(text){lastIcs=text;const blob=new Blob([text],{type:'text/calendar'});const url=URL.createObjectURL(blob);
-if(IOS){location.href=url}else{const a=document.createElement('a');a.href=url;a.download='zapis-natalya.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
-const f=document.getElementById('icsfb');if(f)f.style.display='block';
-if(INAPP){const w=document.getElementById('inapp');w.style.display='block';w.scrollIntoView({behavior:'smooth',block:'center'})}}
-function dlIcs(e){e.preventDefault();if(!lastIcs)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastIcs],{type:'text/calendar'}));a.download='zapis-natalya.ics';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
-document.getElementById('remind').onclick=()=>{const d=new Date();d.setDate(d.getDate()+21);d.setHours(11,0,0,0);openIcs(ics(d,15,'Записаться на маникюр к Наталье','Онлайн-запись: https://dikidi.ru/1617039','PT0M'))};
-const vd=document.getElementById('vdate');const t=new Date();t.setDate(t.getDate()+1);vd.value=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
-document.getElementById('addvisit').onclick=()=>{const [y,m,dd]=vd.value.split('-').map(Number);const [hh,mm]=(document.getElementById('vtime').value||'12:00').split(':').map(Number);if(!y)return;const d=new Date(y,m-1,dd,hh,mm);openIcs(ics(d,120,'Маникюр у Натальи','Телефон: +7 922 054-81-03','-P1D'))};
-
-function safariUrl(){const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('d',vd.value);u.searchParams.set('t',document.getElementById('vtime').value||'12:00');return 'x-safari-'+u.href+'#cal'}
-const ts=document.getElementById('tosafari');
-if(IOS){ts.style.display='flex';ts.onclick=e=>{e.preventDefault();location.href=safariUrl()}}
-(()=>{const p=new URLSearchParams(location.search);if(p.get('d')){vd.value=p.get('d');if(p.get('t'))document.getElementById('vtime').value=p.get('t');ts.style.display='none';document.getElementById('inapp').style.display='none';setTimeout(()=>document.getElementById('addvisit').scrollIntoView({block:'center'}),300)}})();
-document.getElementById('icsdl').onclick=dlIcs;
+let mode='visit';
+function openIcs(text){const url=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));
+const a=document.createElement('a');a.href=url;if(!IOS)a.download='zapis-natalya.ics';document.body.appendChild(a);a.click();
+setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},60000);
+if(IOS)setTimeout(()=>{document.getElementById('icsfb').style.display='block'},1500)}
+const vd=document.getElementById('vdate'),vt=document.getElementById('vtime');
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function setMode(m,keep){mode=m;document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+document.getElementById('modehint').textContent=m==='visit'?'Укажите дату и время визита — календарь напомнит за день.':'Через 3 недели телефон напомнит записаться. Дату можно поменять.';
+if(!keep){const d=new Date();d.setDate(d.getDate()+(m==='visit'?1:21));vd.value=iso(d);vt.value=m==='visit'?'12:00':'11:00'}}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+setMode('visit');
+document.getElementById('addvisit').onclick=()=>{const [y,m,dd]=vd.value.split('-').map(Number);const [hh,mm]=(vt.value||'12:00').split(':').map(Number);if(!y)return;const d=new Date(y,m-1,dd,hh,mm);
+if(mode==='visit')openIcs(ics(d,120,'Маникюр у Натальи','Телефон: +7 922 054-81-03','-P1D'));
+else openIcs(ics(d,15,'Записаться на маникюр к Наталье','Онлайн-запись: https://dikidi.ru/1617039','PT0M'))};
+function safariUrl(){const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('m',mode);u.searchParams.set('d',vd.value);u.searchParams.set('t',vt.value||'12:00');return 'x-safari-'+u.href}
+document.querySelectorAll('.tosafari').forEach(l=>l.onclick=e=>{e.preventDefault();location.href=safariUrl()});
+(()=>{const p=new URLSearchParams(location.search);if(p.get('d')){setMode(p.get('m')==='later'?'later':'visit',true);vd.value=p.get('d');if(p.get('t'))vt.value=p.get('t');document.getElementById('inapp').style.display='none';setTimeout(()=>document.getElementById('addvisit').scrollIntoView({block:'center'}),300)}})();
 document.getElementById('sharefriend').onclick=async()=>{const nm=(document.getElementById('fname').value||'').trim();const data={title:'Маникюр у Натальи',text:'Записывайся к моему мастеру Наталье'+(nm?' — скажи, что тебя пригласила '+nm:' — скажи, что от меня')+', и получишь −10% на первый визит 💅 (только для новых клиенток)',url:location.href.split('?')[0].split('#')[0]};try{if(navigator.share){await navigator.share(data);return}}catch(e){return}try{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Ссылка скопирована')}catch(e){}};
 </script>
 </body>
