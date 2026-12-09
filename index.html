@@ -57,6 +57,7 @@ body.vtab [data-save],body.vtab #bgbox{display:none}
 #out img,#out video{max-width:100%;max-height:70vh;border-radius:12px}
 #out p{color:#fff;text-align:center;margin:0}
 #out a,#out button{border:0;border-radius:999px;background:#fff;color:#3A3340;font:700 16px Manrope,sans-serif;min-height:48px;padding:0 24px;display:inline-flex;align-items:center;text-decoration:none}
+.vbox{display:grid;gap:12px;border-top:2px solid #F1D3DF;padding-top:14px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -106,10 +107,21 @@ body.vtab [data-save],body.vtab #bgbox{display:none}
 </section>
 
 <section class="panel" data-p="work">
-<label class="file">Добавить фото работы<input type="file" accept="image/*" data-photo="work"></label>
+<label class="file">Добавить фото или видео работы<input type="file" accept="image/*,video/*" id="wfile"></label>
+<p class="hint" id="wkind">Можно фото или видео. Для видео и для фото с музыкой — кнопка «Сделать видео» внизу.</p>
 <label>Название дизайна<input type="text" data-k="wk_name" value="Нежный нюд с блёстками"></label>
 <label>Услуга<input type="text" data-k="wk_service" value="Маникюр + гель-лак"></label>
 <label>Цена<input type="text" data-k="wk_price" value="2 300 ₽"></label>
+<div class="vbox">
+<p style="margin:6px 0 0;font:700 16px Comfortaa,sans-serif">Видео с музыкой</p>
+<label>Звук<select data-k="wk_sound"><option value="music">Музыка из другого файла</option><option value="mix">Музыка + звук видео</option><option value="orig">Только звук из видео</option><option value="none">Без звука</option></select></label>
+<label class="file">Выбрать музыку (видео или аудио)<input type="file" accept="audio/*,video/*" id="wmfile"></label>
+<label>Музыка начинается с секунды<input type="text" inputmode="numeric" data-k="wk_mstart" value="0"></label>
+<label>Длина видео из фото<select data-k="wk_dur"><option value="10">10 секунд</option><option value="15" selected>15 секунд</option><option value="20">20 секунд</option><option value="30">30 секунд</option></select></label>
+<p class="hint" id="wmstatus">Музыка не выбрана.</p>
+<button class="save alt" id="wmake">Сделать видео</button>
+<p class="hint" id="wvstatus">Добавьте фото или видео, при желании — музыку. Видео записывается столько, сколько длится (до 60 с), не сворачивайте страницу. Фото в видео плавно приближается.</p>
+</div>
 </section>
 
 <section class="panel" data-p="ba">
@@ -328,7 +340,7 @@ text('СВОБОДНЫЕ ОКНА',CX,y+68,'700 76px Comfortaa',INK,'center',4);
 const sub='на неделю '+v('w_dates'),sf='500 36px Manrope',tw=measure(sub,sf),start=CX-(44+14+tw)/2;leaf(start,y+6,44);text(sub,start+58,y+36,sf,GREY);y+=50+44;
 ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'].forEach((d,i)=>{const t=v('w_'+i).trim();text(d,PAD+8,y+68,'700 40px Comfortaa',INK);text(t||'—',W-PAD-8,y+68,'700 40px Manrope',t?BERRY:'#C9B9C0','right');if(i<6){X.fillStyle=LINE;X.fillRect(PAD,y+106,W-2*PAD,2)}y+=108});
 y+=44;cta(y)}
-function drawWork(){let y=220;photoBox('work',PAD,y,W-2*PAD,1060,32,'добавьте фото работы');y+=1060+44;
+function drawWork(){let y=220;if(wvid&&wvid.videoWidth)cover(wvid,PAD,y,W-2*PAD,1060,32);else if(photos.work&&animT!==null){const z=0.09*animT*(W-2*PAD),zh=0.09*animT*1060;X.save();X.beginPath();X.roundRect?X.roundRect(PAD,y,W-2*PAD,1060,32):X.rect(PAD,y,W-2*PAD,1060);X.clip();cover(photos.work,PAD-z/2,y-zh/2,W-2*PAD+z,1060+zh,0);X.restore()}else photoBox('work',PAD,y,W-2*PAD,1060,32,'добавьте фото или видео');y+=1060+44;
 const name=v('wk_name').toUpperCase(),fs=fit(name,'700 {}px Comfortaa',56,34,W-2*PAD-60,2);leaf(PAD,y+4,46);text(name,PAD+60,y+fs*0.85,'700 '+fs+'px Comfortaa',INK,'left',2);y+=70;
 const sv=v('wk_service'),pr=insta?'':v('wk_price');text(sv,PAD,y+36,'500 34px Manrope',GREY);if(pr){const sw=sv?measure(sv+'  ·  ','500 34px Manrope'):0;if(sv)text('  ·  ',PAD+measure(sv,'500 34px Manrope'),y+36,'500 34px Manrope',GREY);text(pr,PAD+sw,y+36,'700 34px Manrope',BERRY)}y+=50+40;cta(y)}
 function drawBA(){let y=titleLeaves('ДО / ПОСЛЕ',220)+40;const w=(W-2*PAD-24)/2,h=900;
@@ -461,21 +473,37 @@ mus.addEventListener('loadedmetadata',()=>{mstatus.textContent='Музыка: '+
 function pickMime(){const list=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];if(!window.MediaRecorder)return null;for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ''}
 let ac=null;const srcMap=new WeakMap();
 function nodeFor(el){if(!srcMap.has(el))srcMap.set(el,ac.createMediaElementSource(el));return srcMap.get(el)}
-vmake.onclick=async()=>{if(!vid||recording)return;const mime=pickMime();if(mime===null||!C.captureStream){vstatus.textContent='Этот браузер не умеет записывать видео. Обновите iOS или откройте в Safari.';return}
-recording=true;vmake.disabled=true;const stream=C.captureStream(30);const mode=v('vd_sound');const useOrig=mode==='orig'||mode==='mix',useMus=(mode==='music'||mode==='mix')&&mus;let dest=null;
+let wvid=null,wmus=null,animT=null;
+async function recordCanvas(o){const mime=pickMime();if(mime===null||!C.captureStream){o.status.textContent='Этот браузер не умеет записывать видео. Обновите iOS или откройте в Safari.';return}
+const src=o.src,music=o.music,mode=o.mode;recording=true;o.btn.disabled=true;const stream=C.captureStream(30);const useOrig=!!src&&(mode==='orig'||mode==='mix'),useMus=(mode==='music'||mode==='mix')&&!!music;let dest=null;
+if(src)src.muted=true;
 if(useOrig||useMus){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();dest=ac.createMediaStreamDestination();
-if(useOrig){vid.muted=false;nodeFor(vid).connect(dest)}else vid.muted=true;
-if(useMus){const g=ac.createGain();g.gain.value=mode==='mix'?0.7:1;nodeFor(mus).connect(g);g.connect(dest);mus.currentTime=Math.max(0,parseFloat(v('vd_mstart').replace(',','.'))||0)}
-dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){vid.muted=true}}else vid.muted=true;
+if(useOrig){src.muted=false;nodeFor(src).connect(dest)}
+if(useMus){const g=ac.createGain();g.gain.value=mode==='mix'?0.7:1;nodeFor(music).connect(g);g.connect(dest);music.currentTime=Math.max(0,parseFloat(String(o.mstart).replace(',','.'))||0)}
+dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}catch(e){if(src)src.muted=true}}
 const chunks=[];let rec;try{rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}):new MediaRecorder(stream)}catch(e){rec=new MediaRecorder(stream)}
 rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-const finish=()=>{try{vid.pause()}catch(e){}try{mus&&mus.pause()}catch(e){}try{for(const el of [vid,mus])if(el&&srcMap.has(el))srcMap.get(el).disconnect()}catch(e){}};
-rec.onstop=async()=>{recording=false;vmake.disabled=false;finish();const type=(rec.mimeType||mime||'video/mp4').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('webm')?'webm':'mp4';const file=new File([blob],'video.'+ext,{type});vstatus.textContent='Готово!';
-if(!(await shareFile(file))){outimg.style.display='none';outvid.style.display='block';outvid.src=URL.createObjectURL(blob);outdl.href=outvid.src;outdl.download='video.'+ext;outdl.style.display='inline-flex';outp.textContent='Нажмите «Скачать видео», затем сохраните его в Фото';out.style.display='flex'}};
-const maxT=Math.min(vid.duration||60,60);const stop=()=>{if(rec.state!=='inactive')rec.stop()};
-const loop=()=>{draw();const left=Math.max(0,Math.ceil(maxT-vid.currentTime));vstatus.textContent='Записываю… осталось '+left+' с';if(vid.currentTime>=maxT||vid.ended){stop();return}requestAnimationFrame(loop)};
-vid.currentTime=0;rec.start(500);try{await vid.play();if(useMus)await mus.play()}catch(e){vid.muted=true;try{await vid.play()}catch(e2){recording=false;vmake.disabled=false;vstatus.textContent='Не получилось запустить видео. Попробуйте ещё раз.';stop();return}}
-vid.onended=stop;loop()};
+const finish=()=>{animT=null;try{src&&src.pause()}catch(e){}try{music&&music.pause()}catch(e){}try{for(const el of [src,music])if(el&&srcMap.has(el))srcMap.get(el).disconnect()}catch(e){}draw()};
+rec.onstop=async()=>{recording=false;o.btn.disabled=false;finish();const type=(rec.mimeType||mime||'video/mp4').split(';')[0];const blob=new Blob(chunks,{type});const ext=type.includes('webm')?'webm':'mp4';const file=new File([blob],o.name+'.'+ext,{type});o.status.textContent='Готово!';
+if(!(await shareFile(file))){outimg.style.display='none';outvid.style.display='block';outvid.src=URL.createObjectURL(blob);outdl.href=outvid.src;outdl.download=o.name+'.'+ext;outdl.style.display='inline-flex';outp.textContent='Нажмите «Скачать видео», затем сохраните его в Фото';out.style.display='flex'}};
+const maxT=src?Math.min(src.duration||60,60):o.dur;const stop=()=>{if(rec.state!=='inactive')rec.stop()};let t0=0;
+const now=()=>src?src.currentTime:(performance.now()-t0)/1000;
+const loop=()=>{if(rec.state==='inactive')return;if(!src)animT=Math.min(1,now()/maxT);draw();o.status.textContent='Записываю… осталось '+Math.max(0,Math.ceil(maxT-now()))+' с';if(now()>=maxT||(src&&src.ended)){stop();return}requestAnimationFrame(loop)};
+if(src)src.currentTime=0;animT=src?null:0;rec.start(500);t0=performance.now();
+try{if(src)await src.play();if(useMus)await music.play()}catch(e){if(src){src.muted=true;try{await src.play()}catch(e2){recording=false;o.btn.disabled=false;o.status.textContent='Не получилось запустить видео. Попробуйте ещё раз.';stop();return}}}
+if(src)src.onended=stop;t0=performance.now();loop()}
+vmake.onclick=()=>{if(!vid||recording)return;recordCanvas({src:vid,music:mus,mode:v('vd_sound'),mstart:v('vd_mstart'),dur:60,status:vstatus,btn:vmake,name:'video'})};
+const wmake=document.getElementById('wmake'),wvstatus=document.getElementById('wvstatus'),wmstatus=document.getElementById('wmstatus');
+document.getElementById('wfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+if((f.type||'').startsWith('video')||/\.(mov|mp4|m4v|webm)$/i.test(f.name)){wvid=mediaEl(f,true);wvid.muted=true;photos.work=null;wvstatus.textContent='Загружаю видео…';
+wvid.addEventListener('loadedmetadata',()=>{wvid.currentTime=Math.min(0.1,wvid.duration/2)},{once:true});
+wvid.addEventListener('seeked',()=>{draw();wvstatus.textContent='Видео: '+Math.round(wvid.duration)+' с'+(wvid.duration>60?' (запишутся первые 60 с)':'')+'. Нажмите «Сделать видео».'},{once:true});wvid.load()}
+else{const img=new Image();img.onload=()=>{photos.work=img;wvid=null;draw();wvstatus.textContent='Фото добавлено. «Сохранить картинку» — для фото, «Сделать видео» — фото с музыкой.'};img.src=URL.createObjectURL(f)}});
+document.getElementById('wmfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;wmus=mediaEl(f,(f.type||'').startsWith('video'));wmus.muted=false;wmstatus.textContent='Загружаю музыку…';
+wmus.addEventListener('loadedmetadata',()=>{wmstatus.textContent='Музыка: '+f.name+' ('+Math.round(wmus.duration)+' с)'},{once:true});wmus.load()});
+wmake.onclick=()=>{if(recording)return;if(!wvid&&!photos.work){wvstatus.textContent='Сначала добавьте фото или видео работы.';return}
+let mode=v('wk_sound');if(!wvid&&mode==='orig')mode='none';if(!wvid&&mode==='mix')mode='music';if(!wmus&&(mode==='music'))mode=wvid?'orig':'none';
+recordCanvas({src:wvid,music:wmus,mode,mstart:v('wk_mstart'),dur:parseInt(v('wk_dur'))||15,status:wvstatus,btn:wmake,name:'rabota-video'+(insta?'-insta':'')})};
 const instaBox=document.getElementById('insta');function applyInsta(){document.body.classList.toggle('insta',insta);instaBox.checked=insta}
 instaBox.addEventListener('change',()=>{insta=instaBox.checked;applyInsta();store();draw()});
 load();applyInsta();document.body.classList.toggle('adtab',AD_TABS.includes(tab));swatches();hlButtons();logo.onload=draw;draw();
